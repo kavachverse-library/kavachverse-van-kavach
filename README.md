@@ -14,6 +14,7 @@ Features
 - Safe Route
 - Silent SOS
 - Emergency Contacts (+ Add)
+- Jungle Trek Safety - Trek Route, Guide Verify, Offline SOS, Animal Alert
 
 Live App
 https://kavachverse-library.github.io/kavachverse-van-kavach/
