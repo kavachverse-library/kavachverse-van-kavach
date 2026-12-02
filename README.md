@@ -3,7 +3,7 @@
 Part of KAVACHVERSE - Har Yatra Surakshit, Har Kitab Saath
 
 Founder: Satish Puthran
-Logos Designed & Copyrighted By:© Munazza Khan
+Logos Designed & Copyrighted By: © Munazza Khan
 
 What is Van Kavach?
 Safe van / cab / school bus travel + Jungle Trek safety for women, children & solo travellers. Van takes you to the jungle, Van Kavach protects you inside the jungle too.
