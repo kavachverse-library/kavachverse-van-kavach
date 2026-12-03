@@ -1,10 +1,10 @@
 KavachVerse - Van Kavach - Jungle Shield
 
-FULL NAME: KavachVerse Van Kavach
+Full Name: KavachVerse Van Kavach
 
-TAGLINE: Jungle Mein Bhi Kavach Saath
+Tagline: Jungle Mein Bhi Kavach Saath
 
-MEANING: Van means Forest / Jungle. Kavach means Shield / Protection.
+Meaning: Van means Forest / Jungle. Kavach means Shield / Protection.
 Even in jungle, your shield is with you.
 
 Wow Quote: In city, police can reach you in 10 minutes. In jungle, no one can reach you. Van Kavach reaches you before danger reaches you.
