@@ -125,5 +125,7 @@ Van Kavach - Jungle Mein Bhi Kavach Saath
 Blueprint Locked - Version 2.0 - Sense Shield + Van Kavach Included.
 
 Founder : Satish Puthran
+
 Logos Designed & Copyrighted By : © Munazza Khan
+
 Made In 🇮🇳 With ❤️ For Everyone Across The 🌍
