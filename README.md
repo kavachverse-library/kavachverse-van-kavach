@@ -9,8 +9,8 @@ Even in jungle, your shield is with you.
 
 Wow Quote: In city, police can reach you in 10 minutes. In jungle, no one can reach you. Van Kavach reaches you before danger reaches you.
 
-GITHUB REPO: kavachverse-van-kavach
-GITHUB DESCRIPTION: KavachVerse Van Kavach - CCTV, Animal Sound Detection, Anti-Trap, Night Trek, Forest Guard SOS, Bluetooth Mesh - Jungle Mein Bhi Kavach Saath
+GitHub Repo: kavachverse-van-kavach
+GitHub Description: KavachVerse Van Kavach - CCTV, Animal Sound Detection, Anti-Trap, Night Trek, Forest Guard SOS, Bluetooth Mesh - Jungle Mein Bhi Kavach Saath
 
 1. Why Van Kavach Is Needed?
 
@@ -116,7 +116,7 @@ Night Jungle Trek, 11 PM, Bandipur Forest:
 - Flashlight blinks SOS Morse for rescue
 - Black Box records full route + heart + sound for proof
 
-This is WOW. This is Van Kavach + Sense Shield together.
+This is Wow. This is Van Kavach + Sense Shield together.
 
 KavachVerse - Har Yatra Surakshit, Har Kitab Saath
 Sense Shield - Your Body Can Speak, Even When You Cannot
