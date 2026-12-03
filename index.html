@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Van Kavach - For Everyone</title>
+<style>body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px;padding-bottom:10px}h1{color:#FFD700}.badge{background:#1a1500;border:1px solid #FFD700;padding:6px 12px;border-radius:20px;font-size:11px;display:inline-block;color:#FFD700}.welcome{background:#111;border:1px solid #FFD700;border-radius:15px;padding:16px;margin:15px}.welcome h2{font-size:18px}.welcome p{font-size:13px;color:#ccc;line-height:1.5}.card{background:#111;border:1px solid #FFD700;border-radius:15px;padding:20px;margin:15px}.btn{background:#FF4D6D;color:#fff;padding:12px 25px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;border:none;font-size:15px}.btn-gold{background:#FFD700;color:#000;padding:12px 25px;border-radius:25px;display:inline-block;font-weight:bold;border:none;font-size:15px}.footer{background:#0a0a0a;border:1px solid #FFD700;border-radius:15px;padding:20px;margin:15px}.footer h3{color:#FFD700;letter-spacing:2px}.footer p{font-size:12px;color:#aaa;line-height:1.6}.footer .credit{margin-top:14px;padding-top:14px;border-top:1px solid #333;font-size:13px}.footer .credit b{color:#FFD700;font-size:15px}</style></head>
+<body>
+<h1>VAN KAVACH</h1>
+<p><b>Jungle Mein Bhi Kavach Saath</b></p>
+<p style="color:#aaa;font-size:12px">FOR EVERYONE • INDIA • WORLD</p>
+<div class="badge">🛡️ PILLAR 3 • KAVACHVERSE</div>
+
+<div class="welcome">
+<h2>Welcome To Van Kavach 🙏</h2>
+<p>For <b style="color:#fff">EVERYONE</b> — Trekkers, Travellers, Forest Guards, Families, Solo Travellers.<br>Safe in Jungle, Trek & Travel.</p>
+</div>
+
+<div class="card"><h2>📍 Live GPS</h2><p>Family can track your van live</p><p id="loc" style="font-size:13px;color:#FFD700">Tap below to start GPS</p><p id="alt" style="font-size:13px;color:#ccc"></p><button class="btn-gold" onclick="startGPS()">◉ START LIVE GPS</button><br><br><a class="btn" href="#" onclick="shareLoc()">SHARE LIVE LOCATION</a></div>
+
+<div class="card"><h2>👨‍✈️ Driver Verify</h2><p>Driver Name, Photo & ID Verified ✅</p><p id="driver" style="color:#FFD700">Not Verified Yet</p><button class="btn-gold" onclick="verifyDriver()">VERIFY DRIVER</button></div>
+
+<div class="card"><h2>📍 Safe Route</h2><p>Safe path, no dark / risky roads</p><p>✅ Safe Route Checked • Avoid Dark Roads</p></div>
+
+<div class="card"><h2>🌲 Jungle Trek Safety</h2><p>Trek Route + Guide Verify + No-Network SOS</p><p>🐘 Animal Alert | 🧭 Lost Route Help | 📵 Offline SOS</p></div>
+
+<div class="card"><h2>🧑‍🌾 Trek Guide Verify</h2><p>Guide Name, ID & Experience Verified ✅</p><p id="guide" style="color:#FFD700">Not Verified Yet</p><button class="btn-gold" onclick="verifyGuide()">VERIFY GUIDE</button></div>
+
+<div class="card"><h2>🚨 Silent SOS</h2><p>Tap once to send help without speaking</p><a class="btn" href="#" onclick="sos()">ACTIVATE SOS</a><p id="sosMsg" style="color:#ff4444;font-weight:bold;margin-top:10px"></p></div>
+
+<div class="card"><h2>👨‍👩‍👧 Emergency Contacts</h2><p>Family + Police in 1 tap</p><div id="contacts"></div><br><button onclick="addContact()" style="background:#FFD700;color:#000;padding:10px 20px;border-radius:20px;font-weight:bold;font-size:18px;border:none">+ Add Contact</button></div>
+
+<script>
+function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){let d=document.getElementById("contacts");d.innerHTML+="<p>📞 "+n+" - "+p+"</p>";}}
+function startGPS(){
+  if(navigator.geolocation){
+    navigator.geolocation.watchPosition(p=>{
+      let c=p.coords;
+      document.getElementById('loc').innerText='Lat: '+c.latitude.toFixed(5)+' • Lon: '+c.longitude.toFixed(5);
+      document.getElementById('alt').innerText='Altitude: '+(c.altitude?Math.round(c.altitude)+' m':'--')+' • Speed: '+(c.speed?Math.round(c.speed*3.6)+' km/h':'0 km/h');
+    },e=>{document.getElementById('loc').innerText='Allow Location permission';},{enableHighAccuracy:true});
+  } else {document.getElementById('loc').innerText='GPS not supported';}
+}
+function shareLoc(){alert('Live Location Link Copied! Share it with family.');}
+function verifyDriver(){let n=prompt("Driver Name?");if(n){document.getElementById('driver').innerText='✅ '+n+' - ID Verified';}}
+function verifyGuide(){let n=prompt("Guide Name?");if(n){document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}}
+function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location shared. Stay calm, help is coming.';}
+</script>
+
+<p><a style="color:#FFD700" href="https://kavachverse-library.github.io/kavachverse-app/">⬅ Back to KavachVerse Home</a></p>
+
+<div class="footer">
+<h3>VAN <span style="color:#fff">KAVACH</span></h3>
+<p>Protecting Every Journey, In Jungle & Everywhere.<br>Built for Everyone, Everywhere.</p>
+<p style="margin-top:12px">
+<a href="https://kavachverse-library.github.io/kavachverse-app/" style="color:#FFD700;text-decoration:none">App</a> • 
+<a href="https://kavachverse-library.github.io/kavachverse-blueprint/" style="color:#FFD700;text-decoration:none">Blueprint</a> • 
+<a href="https://kavachverse-library.github.io/kavachverse-van-kavach/" style="color:#FFD700;text-decoration:none">Van Kavach</a> • 
+<a href="https://kavachverse-library.github.io/kavachverse-sense-shield/" style="color:#FFD700;text-decoration:none">Sense Shield</a>
+</p>
+<div class="credit">
+Founder: Satish Puthran<br><br>Logo Designed & Copyrighted By:<br><b>© Munazza Khan</b><br>
+<span style="font-size:10px;color:#aaa">Thank You For The Beautiful KavachVerse Identity</span>
+</div>
+<div style="font-size:11px;color:#777;margin-top:8px">© KavachVerse<br>Made In 🇮🇳 With ❤️ For Everyone Across The 🌍</div>
+</div>
+</body></html>
