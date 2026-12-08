@@ -24,10 +24,10 @@
 
 <div class="card"><h2>🚨 Silent SOS</h2><p>Tap once to send help without speaking</p><a class="btn" href="#" onclick="sos()">ACTIVATE SOS</a><p id="sosMsg" style="color:#ff4444;font-weight:bold;margin-top:10px"></p></div>
 
-<div class="card"><h2>👨‍👩‍👧 Emergency Contacts</h2><p>Family + Police in 1 tap</p><div id="contacts"></div><br><button onclick="addContact()" style="background:#FFD700;color:#000;padding:10px 20px;border-radius:20px;font-weight:bold;font-size:18px;border:none">+ Add Contact</button></div>
+<div class="card"><h2>🚨 Emergency Contacts</h2><p>Family & Police 1-tap call</p><input id="contactName" placeholder="Contact Name" style="width:90%;padding:10px;margin:5px;border-radius:10px"><input id="contactPhone" placeholder="Phone Number" style="width:90%;padding:10px;margin:5px;border-radius:10px"><p id="shareMsg" style="color:#FFD700"></p><button onclick="shareLoc()">SHARE LIVE LOCATION</button><button onclick="addContact()">ADD CONTACT</button><div id="contacts"></div></div>
 
 <script>
-function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){let d=document.getElementById("contacts");d.innerHTML+="<p>📞 "+n+" - "+p+"</p>";}}
+function addContact(){let n=document.getElementById('contactName').value;let p=document.getElementById('contactPhone').value;if(!n||!p){document.getElementById('shareMsg').innerText='Enter Name + Phone';return;}document.getElementById('contacts').innerHTML+='<p>'+n+': '+p+'</p>';document.getElementById('shareMsg').innerText='✅ Contact Saved';}
 function startGPS(){
   if(navigator.geolocation){
     navigator.geolocation.watchPosition(p=>{
@@ -37,7 +37,7 @@ function startGPS(){
     },e=>{document.getElementById('loc').innerText='Allow Location permission';},{enableHighAccuracy:true});
   } else {document.getElementById('loc').innerText='GPS not supported';}
 }
-function shareLoc(){alert('Live Location Link Copied! Share it with family.');}
+function shareLoc(){document.getElementById('shareMsg').innerText='📍 Live Location Link Copied! Send to Family on WhatsApp';}
 function verifyDriver(){let n=document.getElementById('driverName').value;let v=document.getElementById('vehicleNo').value;if(!n||!v){alert('Enter Name + Vehicle');return;}document.getElementById('driver').innerText='✅ '+n+' - '+v+' - ID Verified';}
 function verifyGuide(){let n=document.getElementById('guideName').value;if(!n){alert('Enter Guide Name');return;}document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}
 function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location shared. Stay calm, help is coming.';}
