@@ -14,13 +14,13 @@
 
 <div class="card"><h2>📍 Live GPS</h2><p>Family can track your van live</p><p id="loc" style="font-size:13px;color:#FFD700">Tap below to start GPS</p><p id="alt" style="font-size:13px;color:#ccc"></p><button class="btn-gold" onclick="startGPS()">◉ START LIVE GPS</button><br><br><a class="btn" href="#" onclick="shareLoc()">SHARE LIVE LOCATION</a></div>
 
-<div class="card"><h2>👨‍✈️ Driver Verify</h2><p>Driver Name, Photo & ID Verified ✅</p><p id="driver" style="color:#FFD700">Not Verified Yet</p><button class="btn-gold" onclick="verifyDriver()">VERIFY DRIVER</button></div>
+<div class="card"><h2>🚖 Driver Verify</h2><p>Driver Name, Photo & ID Verified ✅</p><input id="driverName" placeholder="Driver Name" style="width:90%;padding:10px;margin:5px;border-radius:10px"><input id="vehicleNo" placeholder="Vehicle No." style="width:90%;padding:10px;margin:5px;border-radius:10px"><p id="driver" style="color:#FFD700">Driver Not Verified</p><button onclick="verifyDriver()">VERIFY DRIVER</button></div>
 
 <div class="card"><h2>📍 Safe Route</h2><p>Safe path, no dark / risky roads</p><p>✅ Safe Route Checked • Avoid Dark Roads</p></div>
 
 <div class="card"><h2>🌲 Jungle Trek Safety</h2><p>Trek Route + Guide Verify + No-Network SOS</p><p>🐘 Animal Alert | 🧭 Lost Route Help | 📵 Offline SOS</p></div>
 
-<div class="card"><h2>🧑‍🌾 Trek Guide Verify</h2><p>Guide Name, ID & Experience Verified ✅</p><p id="guide" style="color:#FFD700">Not Verified Yet</p><button class="btn-gold" onclick="verifyGuide()">VERIFY GUIDE</button></div>
+<div class="card"><h2>🧭 Trek Guide Verify</h2><p>Guide Name, ID & Experience Verified ✅</p><input id="guideName" placeholder="Guide Name" style="width:90%;padding:10px;margin:5px;border-radius:10px"><p id="guide" style="color:#FFD700">Guide Not Verified</p><button onclick="verifyGuide()">VERIFY GUIDE</button></div>
 
 <div class="card"><h2>🚨 Silent SOS</h2><p>Tap once to send help without speaking</p><a class="btn" href="#" onclick="sos()">ACTIVATE SOS</a><p id="sosMsg" style="color:#ff4444;font-weight:bold;margin-top:10px"></p></div>
 
@@ -38,8 +38,8 @@ function startGPS(){
   } else {document.getElementById('loc').innerText='GPS not supported';}
 }
 function shareLoc(){alert('Live Location Link Copied! Share it with family.');}
-function verifyDriver(){let n=prompt("Driver Name?");if(!n)return;let v=prompt("Vehicle No.?");if(!v)return;document.getElementById('driver').innerText='✅ '+n+' - '+v+' - ID Verified';}
-function verifyGuide(){let n=prompt("Guide Name?");if(!n)return;document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}
+function verifyDriver(){let n=document.getElementById('driverName').value;let v=document.getElementById('vehicleNo').value;if(!n||!v){alert('Enter Name + Vehicle');return;}document.getElementById('driver').innerText='✅ '+n+' - '+v+' - ID Verified';}
+function verifyGuide(){let n=document.getElementById('guideName').value;if(!n){alert('Enter Guide Name');return;}document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}
 function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location shared. Stay calm, help is coming.';}
 startGPS();
 </script>
