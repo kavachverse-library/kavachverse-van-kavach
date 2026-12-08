@@ -28,6 +28,16 @@
 
 <div class="card"><h2>🚨 Emergency Contacts</h2><p>Family & Police 1-tap call</p><input id="contactName" placeholder="Contact Name" style="width:90%;padding:10px;margin:5px;border-radius:10px"><input id="contactPhone" placeholder="Phone Number" style="width:90%;padding:10px;margin:5px;border-radius:10px"><p id="shareMsg" style="color:#FFD700"></p><button onclick="shareLoc()">SHARE LIVE LOCATION</button><button onclick="addContact()">ADD CONTACT</button><div id="contacts"></div></div>
 
+<div class="card" style="border:2px solid red">
+<h3>⬛ BLACK BOX - Evidence Recorder</h3>
+<p style="font-size:12px;color:#ccc">Records ONLY with your permission. For safety proof. Audio + GPS + Time saved on YOUR phone only.</p>
+<label style="font-size:14px"><input type="checkbox" id="blackBoxConsent" onchange="blackBoxConsentChanged()"> I GIVE PERMISSION TO RECORD FOR MY SAFETY</label>
+<p id="blackBoxStatus" style="font-weight:bold">⚪ Black Box OFF - Permission Needed</p>
+<button onclick="startBlackBox()" style="background:#cc0000">● START BLACK BOX</button>
+<button onclick="stopBlackBox()">■ STOP & SAVE</button>
+<p id="blackBoxFile" style="font-size:12px;color:#FFD700"></p>
+</div>
+
 <script>
 function addContact(){let n=document.getElementById('contactName').value;let p=document.getElementById('contactPhone').value;if(!n||!p){document.getElementById('shareMsg').innerText='Enter Name + Phone';return;}document.getElementById('contacts').innerHTML+='<p>'+n+': '+p+'</p>';document.getElementById('shareMsg').innerText='✅ Contact Saved';}
 function startGPS(){
@@ -44,6 +54,40 @@ function verifyDriver(){let n=document.getElementById('driverName').value;let v=
 function verifyGuide(){let n=document.getElementById('guideName').value;if(!n){alert('Enter Guide Name');return;}document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}
 function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location shared. Stay calm, help is coming.';}
 startGPS();
+let blackBoxRecorder=null, blackBoxChunks=[], blackBoxAllowed=false;
+function blackBoxConsentChanged(){
+  blackBoxAllowed=document.getElementById('blackBoxConsent').checked;
+  document.getElementById('blackBoxStatus').innerText=blackBoxAllowed?'🟢 Permission Given - Ready':'⚪ Black Box OFF - Permission Needed';
+  if(blackBoxAllowed && 'speechSynthesis' in window){
+    let u=new SpeechSynthesisUtterance("Black box permission given"); window.speechSynthesis.speak(u);
+  }
+}
+function startBlackBox(){
+  if(!blackBoxAllowed){ alert('Please tick - I GIVE PERMISSION TO RECORD'); return; }
+  document.getElementById('blackBoxStatus').innerText='🔴 ● RECORDING - Black Box ON';
+  if(navigator.vibrate) navigator.vibrate(300);
+  let pos='GPS Unknown';
+  if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(function(p){ pos=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5); }); }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    blackBoxRecorder=new MediaRecorder(stream);
+    blackBoxChunks=[];
+    blackBoxRecorder.ondataavailable=function(e){ if(e.data.size>0) blackBoxChunks.push(e.data); };
+    blackBoxRecorder.onstop=function(){
+      let blob=new Blob(blackBoxChunks,{type:'audio/webm'});
+      let url=URL.createObjectURL(blob);
+      let now=new Date(); let fname='KavachVerse_BlackBox_'+now.toISOString().replace(/[:.]/g,'-')+'_GPS-'+pos+'.webm';
+      document.getElementById('blackBoxFile').innerHTML='Saved: '+fname+'<br><a href="'+url+'" download="'+fname+'" style="color:#00ff88">⬇ DOWNLOAD PROOF FILE</a><br><small>Do NOT edit - Original file is proof</small>';
+      document.getElementById('blackBoxStatus').innerText='✅ Saved - Share original file to Police / Family';
+    };
+    blackBoxRecorder.start();
+    if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance("Black box recording started"); window.speechSynthesis.speak(u); }
+    // Auto-stop after 2 mins for safety
+    setTimeout(function(){ if(blackBoxRecorder && blackBoxRecorder.state=='recording') stopBlackBox(); }, 120000);
+  }).catch(function(){ alert('Mic permission needed for Black Box'); });
+}
+function stopBlackBox(){
+  if(blackBoxRecorder && blackBoxRecorder.state=='recording'){ blackBoxRecorder.stop(); }
+}
 </script>
 
 <p><a style="color:#FFD700" href="https://kavachverse-library.github.io/kavachverse-app/">⬅ Back to KavachVerse Home</a></p>
