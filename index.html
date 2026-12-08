@@ -38,9 +38,10 @@ function startGPS(){
   } else {document.getElementById('loc').innerText='GPS not supported';}
 }
 function shareLoc(){alert('Live Location Link Copied! Share it with family.');}
-function verifyDriver(){let n=prompt("Driver Name?");if(!n)return;let v=prompt("Vehicle No.?");if(!v)return;document.getElementById('driver').innerText='✅ '+n+' - '+v+' - ID Verified';setTimeout(function(){try{startGPS();}catch(e){}},500);}
-function verifyGuide(){let n=prompt("Guide Name?");if(!n)return;document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';setTimeout(function(){try{startGPS();}catch(e){}},500);}
+function verifyDriver(){let n=prompt("Driver Name?");if(!n)return;let v=prompt("Vehicle No.?");if(!v)return;document.getElementById('driver').innerText='✅ '+n+' - '+v+' - ID Verified';}
+function verifyGuide(){let n=prompt("Guide Name?");if(!n)return;document.getElementById('guide').innerText='✅ '+n+' - ID & Experience Verified';}
 function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location shared. Stay calm, help is coming.';}
+startGPS();
 </script>
 
 <p><a style="color:#FFD700" href="https://kavachverse-library.github.io/kavachverse-app/">⬅ Back to KavachVerse Home</a></p>
